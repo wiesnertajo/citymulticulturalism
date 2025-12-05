@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>City Multiculturalism Evaluation</title>
+<style>
+body { 
+    font-family: Arial, sans-serif; 
+    max-width: 900px; 
+    margin: auto; 
+    padding: 20px; 
+    background: linear-gradient(to bottom, #ff7f50, #ff1493); /* top-to-bottom gradient: coral orange to deep pink */
+}
+h1 { text-align: center; margin-bottom: 20px; }
+.section { 
+    margin-bottom: 25px; 
+    padding: 15px; 
+    background: #ffffff; /* white boxes for readability */
+    border-radius: 10px; 
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.section p { font-weight: bold; margin-bottom: 8px; }
+label { display: block; margin-bottom: 5px; }
+input[type=text] { padding: 6px 10px; font-size: 14px; width: 300px; margin-bottom: 15px; }
+select, button { padding: 6px 10px; font-size: 14px; margin-left: 10px; }
+#result { font-size: 24px; font-weight: bold; margin-top: 30px; text-align: center; }
+</style>
+</head>
+<body>
+
+<h1>How multicultural is my city?</h1>
+
+<form id="form">
+<p>Enter the city you're thinking of: <input type="text" id="cityName" placeholder="e.g., Bratislava"></p>
+
+<!-- QUESTION BLOCKS START -->
+
+<!-- Question 1: Visible languages -->
+<div class="section">
+<p>1. Visible languages in public spaces: (check all that apply) </p>
+<label>
+<input type="checkbox" class="q1-option" data-freq="q1-signs"> Multilingual street signs
+<select class="q1-freq q1-signs" style="display:none;">
+<option value="0.5">Rarely seen</option>
+<option value="0.75" selected>Sometimes seen</option>
+<option value="1">Often seen</option>
+</select>
+</label>
+<label>
+<input type="checkbox" class="q1-option" data-freq="q1-announcements"> Multilingual announcements
+<select class="q1-freq q1-announcements" style="display:none;">
+<option value="0.5">Rarely heard</option>
+<option value="0.75" selected>Sometimes heard</option>
+<option value="1">Often heard</option>
+</select>
+</label>
+<label>
+<input type="checkbox" class="q1-option" data-freq="q1-apps"> Multilingual digital apps/websites
+<select class="q1-freq q1-apps" style="display:none;">
+<option value="0.5">Rarely available</option>
+<option value="0.75" selected>Sometimes available</option>
+<option value="1">Often available</option>
+</select>
+</label>
+</div>
+
+<!-- Question 2: International cuisine -->
+<div class="section">
+<p>2. International cuisine availability: (check all that apply)</p>
+<label><input type="checkbox" class="q2-option" data-freq="q2-asian"> Asian restaurants
+<select class="q2-freq q2-asian" style="display:none;">
+<option value="0.5">Rarely present</option>
+<option value="0.75" selected>Occasionally present</option>
+<option value="1">Abundant</option>
+</select></label>
+<label><input type="checkbox" class="q2-option" data-freq="q2-middleeast"> Middle Eastern restaurants
+<select class="q2-freq q2-middleeast" style="display:none;">
+<option value="0.5">Rarely present</option>
+<option value="0.75" selected>Occasionally present</option>
+<option value="1">Abundant</option>
+</select></label>
+<label><input type="checkbox" class="q2-option" data-freq="q2-african"> African restaurants
+<select class="q2-freq q2-african" style="display:none;">
+<option value="0.5">Rarely present</option>
+<option value="0.75" selected>Occasionally present</option>
+<option value="1">Abundant</option>
+</select></label>
+<label><input type="checkbox" class="q2-option" data-freq="q2-latin"> Latin American restaurants
+<select class="q2-freq q2-latin" style="display:none;">
+<option value="0.5">Rarely present</option>
+<option value="0.75" selected>Occasionally present</option>
+<option value="1">Abundant</option>
+</select></label>
+<label><input type="checkbox" class="q2-option" data-freq="q2-european"> European international cuisine
+<select class="q2-freq q2-european" style="display:none;">
+<option value="0.5">Rarely present</option>
+<option value="0.75" selected>Occasionally present</option>
+<option value="1">Abundant</option>
+</select></label>
+</div>
+
+<!-- Question 3: Ethnic markets -->
+<div class="section">
+<p>3. Ethnic markets and stores: (check all that apply)</p>
+<label><input type="checkbox" class="q3-option" data-freq="q3-asian"> Asian grocery stores
+<select class="q3-freq q3-asian" style="display:none;">
+<option value="0.5">Rarely present</option>
+<option value="0.75" selected>Occasionally present</option>
+<option value="1">Abundant</option>
+</select></label>
+<label><input type="checkbox" class="q3-option" data-freq="q3-middleeast"> Middle Eastern shops
+<select class="q3-freq q3-middleeast" style="display:none;">
+<option value="0.5">Rarely present</option>
+<option value="0.75" selected>Occasionally present</option>
+<option value="1">Abundant</option>
+</select></label>
+<label><input type="checkbox" class="q3-option" data-freq="q3-african"> African stores
+<select class="q3-freq q3-african" style="display:none;">
+<option value="0.5">Rarely present</option>
+<option value="0.75" selected>Occasionally present</option>
+<option value="1">Abundant</option>
+</select></label>
+<label><input type="checkbox" class="q3-option" data-freq="q3-latin"> Latin American stores
+<select class="q3-freq q3-latin" style="display:none;">
+<option value="0.5">Rarely present</option>
+<option value="0.75" selected>Occasionally present</option>
+<option value="1">Abundant</option>
+</select></label>
+<label><input type="checkbox" class="q3-option" data-freq="q3-european"> European specialty shops
+<select class="q3-freq q3-european" style="display:none;">
+<option value="0.5">Rarely present</option>
+<option value="0.75" selected>Occasionally present</option>
+<option value="1">Abundant</option>
+</select></label>
+</div>
+
+<!-- Question 4: Cultural festivals -->
+<div class="section">
+<p>4. Cultural festivals/events: (check all that apply)</p>
+<label><input type="checkbox" class="q4-option" data-freq="q4-asian"> Asian cultural events
+<select class="q4-freq q4-asian" style="display:none;">
+<option value="0.5">Rarely occur</option>
+<option value="0.75" selected>Occasionally occur</option>
+<option value="1">Frequently occur</option>
+</select></label>
+<label><input type="checkbox" class="q4-option" data-freq="q4-european"> European multicultural events
+<select class="q4-freq q4-european" style="display:none;">
+<option value="0.5">Rarely occur</option>
+<option value="0.75" selected>Occasionally occur</option>
+<option value="1">Frequently occur</option>
+</select></label>
+<label><input type="checkbox" class="q4-option" data-freq="q4-film"> International music/film festivals
+<select class="q4-freq q4-film" style="display:none;">
+<option value="0.5">Rarely occur</option>
+<option value="0.75" selected>Occasionally occur</option>
+<option value="1">Frequently occur</option>
+</select></label>
+<label><input type="checkbox" class="q4-option" data-freq="q4-food"> Food fairs/markets
+<select class="q4-freq q4-food" style="display:none;">
+<option value="0.5">Rarely occur</option>
+<option value="0.75" selected>Occasionally occur</option>
+<option value="1">Frequently occur</option>
+</select></label>
+<label><input type="checkbox" class="q4-option" data-freq="q4-religious"> Religious or heritage festivals
+<select class="q4-freq q4-religious" style="display:none;">
+<option value="0.5">Rarely occur</option>
+<option value="0.75" selected>Occasionally occur</option>
+<option value="1">Frequently occur</option>
+</select></label>
+</div>
+
+<!-- Question 5: Religious diversity -->
+<div class="section">
+<p>5. Religious diversity: (check all that apply)</p>
+<label><input type="checkbox" class="q5-option" data-freq="q5-churches"> Christian churches
+<select class="q5-freq q5-churches" style="display:none;">
+<option value="0.5">Few</option>
+<option value="0.75" selected>Some</option>
+<option value="1">Many</option>
+</select></label>
+<label><input type="checkbox" class="q5-option" data-freq="q5-mosques"> Mosques
+<select class="q5-freq q5-mosques" style="display:none;">
+<option value="0.5">Few</option>
+<option value="0.75" selected>Some</option>
+<option value="1">Many</option>
+</select></label>
+<label><input type="checkbox" class="q5-option" data-freq="q5-synagogues"> Synagogues
+<select class="q5-freq q5-synagogues" style="display:none;">
+<option value="0.5">Few</option>
+<option value="0.75" selected>Some</option>
+<option value="1">Many</option>
+</select></label>
+<label><input type="checkbox" class="q5-option" data-freq="q5-temples"> Hindu/Buddhist/other temples
+<select class="q5-freq q5-temples" style="display:none;">
+<option value="0.5">Few</option>
+<option value="0.75" selected>Some</option>
+<option value="1">Many</option>
+</select></label>
+<label><input type="checkbox" class="q5-option" data-freq="q5-other"> Other minority religious centers
+<select class="q5-freq q5-other" style="display:none;">
+<option value="0.5">Few</option>
+<option value="0.75" selected>Some</option>
+<option value="1">Many</option>
+</select></label>
+</div>
+
+<!-- Question 6: Foreign resident / international communities -->
+<div class="section">
+<p>6. Foreign residents / international communities: (check all that apply)</p>
+<label><input type="checkbox" class="q6-option" data-freq="q6-european"> European residents
+<select class="q6-freq q6-european" style="display:none;">
+<option value="0.5">Few</option>
+<option value="0.75" selected>Some</option>
+<option value="1">Many</option>
+</select></label>
+<label><input type="checkbox" class="q6-option" data-freq="q6-asian"> Asian residents
+<select class="q6-freq q6-asian" style="display:none;">
+<option value="0.5">Few</option>
+<option value="0.75" selected>Some</option>
+<option value="1">Many</option>
+</select></label>
+<label><input type="checkbox" class="q6-option" data-freq="q6-middleeast"> Middle Eastern residents
+<select class="q6-freq q6-middleeast" style="display:none;">
+<option value="0.5">Few</option>
+<option value="0.75" selected>Some</option>
+<option value="1">Many</option>
+</select></label>
+<label><input type="checkbox" class="q6-option" data-freq="q6-african"> African residents
+<select class="q6-freq q6-african" style="display:none;">
+<option value="0.5">Few</option>
+<option value="0.75" selected>Some</option>
+<option value="1">Many</option>
+</select></label>
+<label><input type="checkbox" class="q6-option" data-freq="q6-latin"> Latin American residents
+<select class="q6-freq q6-latin" style="display:none;">
+<option value="0.5">Few</option>
+<option value="0.75" selected>Some</option>
+<option value="1">Many</option>
+</select></label>
+</div>
+
+<!-- Question 7: International schools / education -->
+<div class="section">
+<p>7. International schools / education: (check all that apply)</p>
+<label><input type="checkbox" class="q7-option" data-freq="q7-intschool"> International primary/secondary schools
+<select class="q7-freq q7-intschool" style="display:none;">
+<option value="0.5">Rarely present</option>
+<option value="0.75" selected>Occasionally present</option>
+<option value="1">Many present</option>
+</select></label>
+<label><input type="checkbox" class="q7-option" data-freq="q7-bilingual"> Bilingual programs in schools
+<select class="q7-freq q7-bilingual" style="display:none;">
+<option value="0.5">Few programs</option>
+<option value="0.75" selected>Some programs</option>
+<option value="1">Many programs</option>
+</select></label>
+<label><input type="checkbox" class="q7-option" data-freq="q7-language"> Language courses for foreigners
+<select class="q7-freq q7-language" style="display:none;">
+<option value="0.5">Rarely offered</option>
+<option value="0.75" selected>Sometimes offered</option>
+<option value="1">Often offered</option>
+</select></label>
+</div>
+
+<!-- Question 8: Cultural / international organizations -->
+<div class="section">
+<p>8. Cultural / international organizations: (check all that apply)</p>
+<label><input type="checkbox" class="q8-option" data-freq="q8-clubs"> Cultural clubs
+<select class="q8-freq q8-clubs" style="display:none;">
+<option value="0.5">Few</option>
+<option value="0.75" selected>Some</option>
+<option value="1">Many</option>
+</select></label>
+<label><input type="checkbox" class="q8-option" data-freq="q8-ngo"> NGOs / support organizations
+<select class="q8-freq q8-ngo" style="display:none;">
+<option value="0.5">Few</option>
+<option value="0.75" selected>Some</option>
+<option value="1">Many</option>
+</select></label>
+<label><input type="checkbox" class="q8-option" data-freq="q8-centers"> Community centers for international residents
+<select class="q8-freq q8-centers" style="display:none;">
+<option value="0.5">Few</option>
+<option value="0.75" selected>Some</option>
+<option value="1">Many</option>
+</select></label>
+</div>
+
+<!-- Question 9: Social interaction between cultural groups -->
+<div class="section">
+<p>9. How often do people from different cultural backgrounds interact in everyday situations (schools, workplaces, cafés)?</p>
+<label><input type="radio" name="q9" class="q9-option" value="1"> Least frequent</label>
+<label><input type="radio" name="q9" class="q9-option" value="2" checked> Moderately frequent</label>
+<label><input type="radio" name="q9" class="q9-option" value="3"> Most frequent</label>
+</div>
+
+<!-- Question 10: Perceived inclusivity of public spaces -->
+<div class="section">
+<p>10. How inclusive do you find Bratislava’s public spaces toward different cultural or ethnic groups?</p>
+<label><input type="radio" name="q10" class="q10-option" value="3"> Highly inclusive</label>
+<label><input type="radio" name="q10" class="q10-option" value="2" checked> Moderately inclusive</label>
+<label><input type="radio" name="q10" class="q10-option" value="1"> Not inclusive</label>
+</div>
+
+<!-- Question 11: International businesses -->
+<div class="section">
+<p>11. International businesses / shops: (check all that apply)</p>
+<label><input type="checkbox" class="q11-option" data-freq="q11-retail"> International retail stores
+<select class="q11-freq q11-retail" style="display:none;">
+<option value="0.5">Few</option>
+<option value="0.75" selected>Some</option>
+<option value="1">Many</option>
+</select></label>
+<label><input type="checkbox" class="q11-option" data-freq="q11-offices"> Foreign company offices
+<select class="q11-freq q11-offices" style="display:none;">
+<option value="0.5">Few</option>
+<option value="0.75" selected>Some</option>
+<option value="1">Many</option>
+</select></label>
+<label><input type="checkbox" class="q11-option" data-freq="q11-services"> Services catering to foreigners
+<select class="q11-freq q11-services" style="display:none;">
+<option value="0.5">Few</option>
+<option value="0.75" selected>Some</option>
+<option value="1">Many</option>
+</select></label>
+</div>
+
+<!-- Question 12: International institutions -->
+<div class="section">
+<p>12. International institutions: (check all that apply)</p>
+<label><input type="checkbox" class="q12-option" data-freq="q12-embassy"> Embassies
+<select class="q12-freq q12-embassy" style="display:none;">
+<option value="0.5">Rarely seen</option>
+<option value="0.75" selected>Sometimes seen</option>
+<option value="1">Often seen</option>
+</select></label>
+<label><input type="checkbox" class="q12-option" data-freq="q12-culture"> Cultural institutes
+<select class="q12-freq q12-culture" style="display:none;">
+<option value="0.5">Rarely seen</option>
+<option value="0.75" selected>Sometimes seen</option>
+<option value="1">Often seen</option>
+</select></label>
+<label><input type="checkbox" class="q12-option" data-freq="q12-ngo"> International NGOs
+<select class="q12-freq q12-ngo" style="display:none;">
+<option value="0.5">Rarely seen</option>
+<option value="0.75" selected>Sometimes seen</option>
+<option value="1">Often seen</option>
+</select></label>
+</div>
+
+<!-- Question 13: International media / newspapers -->
+<div class="section">
+<p>13. International media / newspapers: (check all that apply)</p>
+<label><input type="checkbox" class="q13-option" data-freq="q13-english"> English newspapers / media
+<select class="q13-freq q13-english" style="display:none;">
+<option value="0.5">Rarely found</option>
+<option value="0.75" selected>Sometimes found</option>
+<option value="1">Widely available</option>
+</select></label>
+<label><input type="checkbox" class="q13-option" data-freq="q13-otherlang"> Newspapers in other foreign languages
+<select class="q13-freq q13-otherlang" style="display:none;">
+<option value="0.5">Rarely found</option>
+<option value="0.75" selected>Sometimes found</option>
+<option value="1">Widely available</option>
+</select></label>
+</div>
+
+<!-- Question 14: Cultural/historical markers -->
+<div class="section">
+<p>14. Cultural / historical markers: (check all that apply)</p>
+<label><input type="checkbox" class="q14-option" data-freq="q14-statues"> Statues or monuments representing foreign cultures
+<select class="q14-freq q14-statues" style="display:none;">
+<option value="0.5">Rarely seen</option>
+<option value="0.75" selected>Occasionally seen</option>
+<option value="1">Frequently seen</option>
+</select></label>
+<label><input type="checkbox" class="q14-option" data-freq="q14-streets"> Streets or squares named after foreign figures
+<select class="q14-freq q14-streets" style="display:none;">
+<option value="0.5">Rarely seen</option>
+<option value="0.75" selected>Occasionally seen</option>
+<option value="1">Frequently seen</option>
+</select></label>
+<label><input type="checkbox" class="q14-option" data-freq="q14-buildings"> Buildings / museums dedicated to other cultures
+<select class="q14-freq q14-buildings" style="display:none;">
+<option value="0.5">Rarely seen</option>
+<option value="0.75" selected>Occasionally seen</option>
+<option value="1">Frequently seen</option>
+</select></label>
+</div>
+
+<!-- Question 15: Global city influence -->
+<div class="section">
+<p>15. Global city influence:</p>
+<label><input type="radio" name="q15" class="q15-option" value="1"> Small regional influence</label>
+<label><input type="radio" name="q15" class="q15-option" value="2"> Moderate global influence</label>
+<label><input type="radio" name="q15" class="q15-option" value="3"> Major global hub</label>
+</div>
+
+</form>
+
+<button onclick="calculate()">Calculate Multiculturalism Score</button>
+
+<p id="result"></p>
+
+<script>
+// Show frequency dropdowns when checkbox is checked
+document.querySelectorAll('input[type=checkbox]').forEach(cb => {
+  cb.addEventListener('change', function() {
+    let freqElem = document.querySelector('.' + cb.dataset.freq);
+    if(freqElem){
+      if(cb.checked) freqElem.style.display = 'inline-block';
+      else { freqElem.style.display = 'none'; freqElem.value = 0.75; }
+    }
+  });
+});
+
+// Scoring function
+function calculate() {
+  let total = 0;
+  let maxPerQuestion = 100 / 15;
+
+  for (let i=1; i<=15; i++){
+    let options = document.querySelectorAll('.q'+i+'-option');
+    if(options.length===0) continue;
+    if(options[0].type==='checkbox'){
+      let score = 0;
+      options.forEach(opt=>{
+        if(opt.checked){
+          let freqElem = document.querySelector('.' + opt.dataset.freq);
+          let freq = freqElem ? parseFloat(freqElem.value) : 1;
+          score += (1/options.length) * freq * maxPerQuestion;
+        }
+      });
+      total += score;
+    } else if(options[0].type==='radio'){
+      options.forEach(opt=>{
+        if(opt.checked) total += (parseFloat(opt.value)/3) * maxPerQuestion;
+      });
+    }
+  }
+
+  if(total>100) total=100;
+  let city = document.getElementById('cityName').value || "This city";
+  document.getElementById('result').innerHTML = city + " is <strong>" + total.toFixed(1) + "%</strong> multicultural.";
+}
+</script>
+
+</body>
+</html>
